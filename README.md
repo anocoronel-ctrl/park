@@ -60,6 +60,8 @@ buildozer android debug
 
 El APK se genera en `bin/`. La configuración de compilación está en
 [`buildozer.spec`](./buildozer.spec).
+El APK se compila solo para dispositivos ARM64 para reducir su tamaño; no es
+compatible con dispositivos que admiten únicamente aplicaciones de 32 bits.
 
 Las versiones compiladas también se publican en [Releases de GitHub](https://github.com/anocoronel-ctrl/park/releases/latest).
 
