@@ -49,8 +49,8 @@ jobs:
           printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$(command -v sdkmanager)" \
             > "$ANDROID_HOME/tools/bin/sdkmanager"
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
-          echo "APP_ANDROID_SDK_PATH=$ANDROID_HOME" >> "$GITHUB_ENV"
-          echo "APP_ANDROID_SKIP_UPDATE=true" >> "$GITHUB_ENV"
+          sed -i "/^\\[app\\]/a android.sdk_path = $ANDROID_HOME" buildozer.spec
+          sed -i "/^\\[app\\]/a android.skip_update = True" buildozer.spec
 
       - name: Cache Buildozer downloads
         uses: actions/cache@v4
