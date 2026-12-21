@@ -65,6 +65,12 @@ jobs:
       - name: Install Buildozer
         run: python -m pip install --upgrade buildozer
 
+      - name: Build a pure-Python KivyMD wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$GITHUB_WORKSPACE/wheelhouse" \
+            kivymd==1.2.0
+          echo "PIP_FIND_LINKS=$GITHUB_WORKSPACE/wheelhouse" >> "$GITHUB_ENV"
+
       - name: Build debug APK
         run: buildozer -v android debug
 
