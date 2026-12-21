@@ -61,6 +61,8 @@ buildozer android debug
 El APK se genera en `bin/`. La configuración de compilación está en
 [`buildozer.spec`](./buildozer.spec).
 
+Las versiones compiladas también se publican en [Releases de GitHub](https://github.com/anocoronel-ctrl/park/releases/latest).
+
 ## Estructura
 
 - `main.py`: inicio, navegación, estado y persistencia.
